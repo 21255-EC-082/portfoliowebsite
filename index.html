@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munukutla Sai Naga Lakshmi Susmitha | Portfolio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-accent: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary-accent: #0891b2;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --transition-speed: 0.3s;
+        }
+
+        [data-bs-theme="dark"] {
+            --bs-body-bg: #0b0f19;
+            --bs-body-color: #f1f5f9;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        /* Gradient buttons */
+        .btn-gradient-primary {
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            color: #fff;
+            border: none;
+            transition: all var(--transition-speed) ease;
+        }
+        .btn-gradient-primary:hover {
+            opacity: 0.93;
+            color: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--primary-accent);
+            color: var(--primary-accent);
+            font-weight: 500;
+            transition: all var(--transition-speed) ease;
+        }
+        .btn-outline-custom:hover {
+            background-color: var(--primary-accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Section Title Styling */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+            border-radius: 2px;
+        }
+
+        /* Navbar backdrop */
+        .navbar {
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.9);
+            transition: background-color 0.3s ease;
+        }
+        [data-bs-theme="dark"] .navbar {
+            background-color: rgba(11, 15, 25, 0.9);
+        }
+
+        /* Hero */
+        .hero-section {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.08), transparent 50%),
+                        radial-gradient(circle at bottom left, rgba(8, 145, 178, 0.08), transparent 50%);
+        }
+
+        .profile-img-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+        }
+
+        .profile-img-container::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            opacity: 0.85;
+            filter: blur(8px);
+            z-index: 0;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .profile-img-container:hover::before {
+            opacity: 1;
+            filter: blur(12px);
+        }
+
+        .profile-img {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--bs-body-bg);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Cards & Cards Hover */
+        .custom-card {
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 1rem;
+            box-shadow: var(--card-shadow);
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+        [data-bs-theme="dark"] .custom-card {
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+        .custom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Timeline Styling */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 3px solid rgba(37, 99, 235, 0.2);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: calc(-2rem - 8px);
+            top: 4px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--primary-accent);
+            border: 3px solid var(--bs-body-bg);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Skill badges */
+        .skill-badge {
+            font-size: 0.9rem;
+            padding: 0.55rem 0.95rem;
+            border-radius: 50rem;
+            background-color: rgba(37, 99, 235, 0.08);
+            color: var(--primary-accent);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+        .skill-badge:hover {
+            background-color: var(--primary-accent);
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Social icons hover */
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary-accent);
+            transition: all var(--transition-speed) ease;
+        }
+        .social-link:hover {
+            background-color: var(--primary-accent);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4 text-primary" href="#hero">
+                <i class="fa-solid fa-code me-2"></i>Susmitha Munukutla
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#certifications">Certifications</a></li>
+                    <li class="nav-item"><a class="nav-link fw-medium" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-2">
+                                           </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section pt-5">
+        <div class="container py-5">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-7 text-center text-lg-start">
+                    <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2 rounded-pill font-monospace fw-semibold">
+                        👋 Welcome to my online portfolio
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3">
+                        Hi, I'm <span class="text-primary">Munukutla Sai Naga Lakshmi Susmitha</span>
+                    </h1>
+                    <h2 class="h5 text-secondary mb-4">
+                        Electronics & Communication Engineering Student | Web & Embedded Systems Developer
+                    </h2>
+                    <p class="lead fs-6 text-muted mb-4 pe-lg-4">
+                        Hardworking and highly motivated ECE student with practical hands-on experience in building responsive web applications and embedded system designs. Skilled at analyzing complex user requirements, structured debugging, and writing clean, modular code.
+                    </p>
+
+                    <!-- Contact Bar Quick Info -->
+                    <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-4 text-muted fs-6">
+                        <span><i class="fa-solid fa-phone me-1 text-primary"></i> +91 7416748411</span>
+                        <span><i class="fa-solid fa-envelope me-1 text-primary"></i> susmithamunukutla05@gmail.com</span>
+                    </div>
+
+                    <!-- Call To Action Buttons -->
+                    <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mb-4">
+                        <a href="#contact" class="btn btn-gradient-primary px-4 py-2 rounded-pill fw-medium">
+                            <i class="fa-solid fa-paper-plane me-2"></i>Contact Me
+                        </a>
+                        <a href="#projects" class="btn btn-outline-custom px-4 py-2 rounded-pill">
+                            <i class="fa-solid fa-laptop-code me-2"></i>View Projects
+                        </a>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="d-flex gap-2 justify-content-center justify-content-lg-start">
+                        <a href="mailto:susmithamunukutla05@gmail.com" class="social-link" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                        <a href="https://linkedin.com/in/susmitha-munukutla-83b573268" target="_blank" class="social-link" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/21255-EC-082" target="_blank" class="social-link" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 text-center">
+                    <div class="profile-img-container mb-3">
+                        <img src="profile.jpg" alt="Munukutla Sai Naga Lakshmi Susmitha" class="profile-img" onerror="this.onerror=null; this.src='https://placehold.co/400x400/2563eb/ffffff?text=SM';">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT & PERSONAL DETAILS -->
+    <section id="about" class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">About Me</h2>
+                <p class="text-muted">Personal highlights and core technical overview</p>
+            </div>
+            
+            <div class="row gy-4">
+                <div class="col-lg-6">
+                    <div class="card custom-card h-100 p-4">
+                        <h3 class="h5 fw-bold text-primary mb-3">
+                            <i class="fa-solid fa-user-astronaut me-2"></i>Professional Summary
+                        </h3>
+                        <p class="text-muted lh-lg mb-0">
+                            I specialize in bridging hardware logic with software user interfaces. From developing full-stack dynamic web platforms and native Android mobile applications with SQLite data pipelines to writing low-level Embedded C scripts for microcontroller automation, I strive to deliver efficient and user-centered engineering solutions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card custom-card h-100 p-4">
+                        <h3 class="h5 fw-bold text-primary mb-3">
+                            <i class="fa-solid fa-id-card me-2"></i>Personal Details
+                        </h3>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <span class="text-muted d-block small">Location</span>
+                                <span class="fw-semibold"><i class="fa-solid fa-location-dot me-1 text-danger"></i> Payakaraopeta, AP</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-muted d-block small">Date of Birth</span>
+                                <span class="fw-semibold"><i class="fa-solid fa-cake-candles me-1 text-warning"></i> 14 August 2005</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-muted d-block small">Languages Known</span>
+                                <span class="fw-semibold"><i class="fa-solid fa-language me-1 text-info"></i> English, Telugu, Hindi</span>
+                            </div>
+                            <div class="col-6">
+                                <span class="text-muted d-block small">Nationality</span>
+                                <span class="fw-semibold"><i class="fa-solid fa-flag me-1 text-success"></i> Indian</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Education</h2>
+                <p class="text-muted">Academic background and academic performance</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- B.Tech -->
+                <div class="col-md-4">
+                    <div class="card custom-card h-100 p-4 text-center">
+                        <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="h5 fw-bold mb-2">B.Tech in ECE</h3>
+                        <p class="text-muted small mb-2">Andhra University College of Engineering for Women</p>
+                        <span class="badge bg-primary-subtle text-primary w-fit-content mx-auto px-3 py-2 rounded-pill mb-3">2023 - 2027</span>
+                        <div class="fw-bold fs-5 text-success">CGPA: 8.7 / 10.0</div>
+                    </div>
+                </div>
+
+                <!-- Diploma -->
+                <div class="col-md-4">
+                    <div class="card custom-card h-100 p-4 text-center">
+                        <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-microchip"></i></div>
+                        <h3 class="h5 fw-bold mb-2">Diploma in ECE</h3>
+                        <p class="text-muted small mb-2">Aditya Polytechnic College</p>
+                        <span class="badge bg-primary-subtle text-primary w-fit-content mx-auto px-3 py-2 rounded-pill mb-3">2021 - 2024</span>
+                        <div class="fw-bold fs-5 text-success">Score: 93%</div>
+                    </div>
+                </div>
+
+                <!-- Class 10 -->
+                <div class="col-md-4">
+                    <div class="card custom-card h-100 p-4 text-center">
+                        <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-school"></i></div>
+                        <h3 class="h5 fw-bold mb-2">Class 10 (SSC)</h3>
+                        <p class="text-muted small mb-2">Government High School, Payakaraopeta</p>
+                        <span class="badge bg-primary-subtle text-primary w-fit-content mx-auto px-3 py-2 rounded-pill mb-3">2021</span>
+                        <div class="fw-bold fs-5 text-success">CGPA: 10 / 10</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Technical Skills</h2>
+                <p class="text-muted">Technologies, languages, and tools I work with</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Front-End -->
+                <div class="col-md-4">
+                    <div class="card custom-card h-100 p-4">
+                        <h3 class="h5 fw-bold mb-3 text-primary"><i class="fa-solid fa-display me-2"></i>Web & Front-End</h3>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge"><i class="fa-brands fa-html5"></i> HTML5</span>
+                            <span class="skill-badge"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                            <span class="skill-badge"><i class="fa-brands fa-bootstrap"></i> Bootstrap</span>
+                            <span class="skill-badge"><i class="fa-brands fa-js"></i> JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Languages & Backend -->
+                <div class="col-md-4">
+                    <div class="card custom-card h-100 p-4">
+                        <h3 class="h5 fw-bold mb-3 text-primary"><i class="fa-solid fa-server me-2"></i>Backend & Programming</h3>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge"><i class="fa-brands fa-python"></i> Python</span>
+                            <span class="skill-badge"><i class="fa-brands fa-java"></i> Java</span>
+                            <span class="skill-badge"><i class="fa-solid fa-database"></i> SQLite</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Embedded Systems & Hardware -->
+                <div class="col-md-4">
+                    <div class="card custom-card h-100 p-4">
+                        <h3 class="h5 fw-bold mb-3 text-primary"><i class="fa-solid fa-microchip me-2"></i>Hardware & Tools</h3>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="skill-badge"><i class="fa-solid fa-code"></i> Embedded C</span>
+                            <span class="skill-badge"><i class="fa-solid fa-bolt"></i> Arduino UNO</span>
+                            <span class="skill-badge"><i class="fa-solid fa-file-code"></i> Android XML</span>
+                            <span class="skill-badge"><i class="fa-solid fa-sim-card"></i> Tinkercad</span>
+                            <span class="skill-badge"><i class="fa-solid fa-diagram-project"></i> Proteus</span>
+                            <span class="skill-badge"><i class="fa-solid fa-gear"></i> Keil</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Work Experience</h2>
+                <p class="text-muted">My professional internships and practical technical roles</p>
+            </div>
+
+            <div class="timeline mx-auto" style="max-width: 900px;">
+
+                <!-- Android Intern -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="card custom-card p-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                            <h3 class="h5 fw-bold text-primary mb-0">Android App Development Intern</h3>
+                            <span class="badge bg-secondary-subtle text-secondary rounded-pill">May 2026 – July 2026</span>
+                        </div>
+                        <h4 class="h6 text-muted mb-3"><i class="fa-solid fa-building me-1"></i> APSSDC (Andhra Pradesh State Skill Development Corporation)</h4>
+                        <div class="mb-3">
+                            <span class="badge bg-primary-subtle text-primary me-1">Android Studio</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Java</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">XML</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">SQLite</span>
+                        </div>
+                        <ul class="text-muted small mb-0 lh-lg ps-3">
+                            <li>Engineered native Android UI screens using custom XML layouts and Android Studio design components.</li>
+                            <li>Implemented robust backend Java logic and event handlers to enable smooth data navigation across application activities.</li>
+                            <li>Integrated local SQLite storage and executed comprehensive application debugging to resolve rendering bottlenecks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Web Technology Intern Softnexis -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="card custom-card p-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                            <h3 class="h5 fw-bold text-primary mb-0">Web Technology Intern</h3>
+                            <span class="badge bg-secondary-subtle text-secondary rounded-pill">June 2026 – August 2026</span>
+                        </div>
+                        <h4 class="h6 text-muted mb-3"><i class="fa-solid fa-building me-1"></i> Softnexis</h4>
+                        <div class="mb-3">
+                            <span class="badge bg-primary-subtle text-primary me-1">HTML5</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">CSS3</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">JavaScript</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Web Architecture</span>
+                        </div>
+                        <ul class="text-muted small mb-0 lh-lg ps-3">
+                            <li>Designed user-centered web interfaces adhering to modern web design principles and accessibility standards.</li>
+                            <li>Developed responsive page layouts and built dynamic JavaScript DOM operations to refine user interactivity.</li>
+                            <li>Optimized asset delivery and audited browser compatibility across multiple mobile and desktop display formats.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Embedded Systems Intern -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="card custom-card p-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                            <h3 class="h5 fw-bold text-primary mb-0">Embedded Systems Intern</h3>
+                            <span class="badge bg-secondary-subtle text-secondary rounded-pill">May 2025 – July 2025</span>
+                        </div>
+                        <h4 class="h6 text-muted mb-3"><i class="fa-solid fa-building me-1"></i> APSSDC (Andhra Pradesh State Skill Development Corporation)</h4>
+                        <div class="mb-3">
+                            <span class="badge bg-primary-subtle text-primary me-1">Embedded C</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Arduino UNO</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Tinkercad</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Proteus</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Keil</span>
+                        </div>
+                        <ul class="text-muted small mb-0 lh-lg ps-3">
+                            <li>Authored optimized Embedded C scripts for microcontroller-driven automation hardware.</li>
+                            <li>Designed, simulated, and stress-tested circuit schematics using Proteus and Tinkercad simulation software.</li>
+                            <li>Interfaced analog and digital sensors with Arduino microcontrollers for accurate data acquisition.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Full Stack Intern -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="card custom-card p-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                            <h3 class="h5 fw-bold text-primary mb-0">Full Stack Development Intern</h3>
+                            <span class="badge bg-secondary-subtle text-secondary rounded-pill">July 2023 – December 2023</span>
+                        </div>
+                        <h4 class="h6 text-muted mb-3"><i class="fa-solid fa-building me-1"></i> Technical Hub</h4>
+                        <div class="mb-3">
+                            <span class="badge bg-primary-subtle text-primary me-1">HTML5</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">CSS3</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Bootstrap</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">JavaScript</span>
+                        </div>
+                        <ul class="text-muted small mb-0 lh-lg ps-3">
+                            <li>Developed mobile-first, responsive frontend interfaces utilizing Bootstrap flex systems and custom CSS.</li>
+                            <li>Wrote clean client-side scripts to handle real-time form validations and improve UI performance.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Key Projects</h2>
+                <p class="text-muted">Featured software applications and embedded system solutions</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Project 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card custom-card h-100 p-4 d-flex flex-column">
+                        <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-hospital"></i></div>
+                        <h3 class="h5 fw-bold mb-2">Smart Hospital Management</h3>
+                        <p class="text-muted small flex-grow-1">
+                            Multi-module Android application to streamline patient records, doctor availability, and billing tasks with local SQLite relational database.
+                        </p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary-subtle text-primary me-1">Java</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">XML</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">SQLite</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Android Studio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card custom-card h-100 p-4 d-flex flex-column">
+                        <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-mug-hot"></i></div>
+                        <h3 class="h5 fw-bold mb-2">Coffee Shop Website</h3>
+                        <p class="text-muted small flex-grow-1">
+                            Modern storefront web platform with animated navigation menus, product showcases, and interactive contact forms built on CSS Grid layout.
+                        </p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary-subtle text-primary me-1">HTML</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">CSS</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card custom-card h-100 p-4 d-flex flex-column">
+                        <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-user-tie"></i></div>
+                        <h3 class="h5 fw-bold mb-2">Personal Portfolio Website</h3>
+                        <p class="text-muted small flex-grow-1">
+                            Personalized web application featuring dark/light mode, smooth scroll sections, interactive timeline, and recruiter engagement design elements.
+                        </p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary-subtle text-primary me-1">HTML5</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">CSS3</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="card custom-card h-100 p-4 d-flex flex-column">
+                        <div class="fs-1 text-primary mb-3"><i class="fa-solid fa-seedling"></i></div>
+                        <h3 class="h5 fw-bold mb-2">Soil Moisture Detection System</h3>
+                        <p class="text-muted small flex-grow-1">
+                            Automated agricultural monitoring tool reading ground moisture values using embedded sensors and rendering real-time LCD watering alerts.
+                        </p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary-subtle text-primary me-1">Arduino IDE</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Embedded C</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">LCD</span>
+                            <span class="badge bg-primary-subtle text-primary me-1">Sensors</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section id="certifications" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Certifications & Achievements</h2>
+                <p class="text-muted">Verified skill credentials and training certificates</p>
+            </div>
+
+            <div class="row g-3 justify-content-center">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card custom-card p-3 d-flex flex-row align-items-center gap-3">
+                        <div class="fs-3 text-warning"><i class="fa-solid fa-award"></i></div>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">Cisco Basic Computers Certification</h3>
+                            <span class="text-muted small">Cisco Networking Academy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card custom-card p-3 d-flex flex-row align-items-center gap-3">
+                        <div class="fs-3 text-warning"><i class="fa-solid fa-certificate"></i></div>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">IT Specialist: HTML & CSS</h3>
+                            <span class="text-muted small">Core Competencies Certification</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card custom-card p-3 d-flex flex-row align-items-center gap-3">
+                        <div class="fs-3 text-warning"><i class="fa-solid fa-microchip"></i></div>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">Embedded Systems Internship</h3>
+                            <span class="text-muted small">APSSDC Certification</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card custom-card p-3 d-flex flex-row align-items-center gap-3">
+                        <div class="fs-3 text-warning"><i class="fa-solid fa-layer-group"></i></div>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">Full Stack Web Development</h3>
+                            <span class="text-muted small">Technical Hub Training</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card custom-card p-3 d-flex flex-row align-items-center gap-3">
+                        <div class="fs-3 text-warning"><i class="fa-solid fa-code"></i></div>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">Web Developer Intern</h3>
+                            <span class="text-muted small">Softnexis Credentials</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-5 bg-body-tertiary">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="text-muted">Feel free to reach out for opportunities or inquiries</p>
+            </div>
+
+            <div class="row gy-4 justify-content-center">
+                <div class="col-lg-5">
+                    <div class="card custom-card p-4 h-100">
+                        <h3 class="h5 fw-bold text-primary mb-4">Contact Information</h3>
+                        
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="social-link"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <span class="text-muted d-block small">Email Address</span>
+                                <a href="mailto:susmithamunukutla05@gmail.com" class="fw-semibold text-decoration-none">susmithamunukutla05@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="social-link"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <span class="text-muted d-block small">Phone Number</span>
+                                <a href="tel:+917416748411" class="fw-semibold text-decoration-none">+91 7416748411</a>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="social-link"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <span class="text-muted d-block small">Location</span>
+                                <span class="fw-semibold">Payakaraopeta, Andhra Pradesh, India</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto">
+                            <span class="text-muted d-block small mb-2">Connect on Social Platforms</span>
+                            <div class="d-flex gap-2">
+                                <a href="https://linkedin.com/in/susmitha-munukutla-83b573268" target="_blank" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                                <a href="https://github.com/21255-EC-082" target="_blank" class="social-link"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card custom-card p-4">
+                        <h3 class="h5 fw-bold text-primary mb-4">Send Me A Message</h3>
+                        <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label small fw-medium">Your Name</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Enter your full name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label small fw-medium">Your Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="subject" class="form-label small fw-medium">Subject</label>
+                                <input type="text" class="form-control" id="subject" placeholder="Project / Job Opportunity" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="message" class="form-label small fw-medium">Message</label>
+                                <textarea class="form-control" id="message" rows="4" placeholder="Write your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-gradient-primary w-100 py-2 rounded-pill fw-medium">
+                                <i class="fa-solid fa-paper-plane me-2"></i>Send Message
+                            </button>
+                        </form>
+                        <div id="formFeedback" class="alert alert-success mt-3 d-none rounded-3" role="alert">
+                            Thank you! Your message has been prepared for sending.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-4 border-top text-center text-muted fs-6">
+        <div class="container">
+            <p class="mb-0">&copy; <span id="currentYear"></span> Munukutla Sai Naga Lakshmi Susmitha. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom Script -->
+    <script>
+        // Set dynamic copyright year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Theme Toggle Handler
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            htmlElement.setAttribute('data-bs-theme', newTheme);
+            themeIcon.className = newTheme === 'light' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+        });
+
+        // Contact Form Handling (Without alert)
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('formFeedback');
+            feedback.classList.remove('d-none');
+            document.getElementById('contactForm').reset();
+            setTimeout(() => {
+                feedback.classList.add('d-none');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
