@@ -32,3 +32,34 @@ portfolio/
 │
 ├── index.html       # Main application file containing all sections and styling
 └── README.md        # Project documentation
+Navigate to the project folder.
+
+Simply double-click index.html to open and run it directly in any web browser (Chrome, Edge, Firefox, Safari).
+
+Alternatively, if using VS Code, right-click index.html and select "Open with Live Server".
+
+🌐 Deployment
+You can quickly deploy this portfolio for free using GitHub Pages:
+
+Push your index.html file to a public GitHub repository.
+
+Go to your repository Settings ➔ Pages.
+
+Under Build and deployment, set the branch to main (or master) and folder to /root, then click Save.
+
+Your live portfolio URL will be generated automatically!
+
+👤 Author
+Name: Munukutla Sai Naga Lakshmi Susmitha
+
+Role: Electronics & Communication Engineering Student
+
+Mobile: +91 7416748411
+
+Email: susmithamunukutla05@gmail.com
+
+Location: Payakaraopeta, Anakapalle District, Andhra Pradesh
+
+LinkedIn: linkedin.com/in/susmitha-munukutla-83b573268
+
+GitHub: github.com/21255-EC-082
